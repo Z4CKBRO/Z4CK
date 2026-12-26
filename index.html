@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>मेला स्टॉल बुकिंग</title>
+<style>
+:root{--ink:#25213a;--muted:#716d80;--brand:#7c3aed;--brand2:#ec4899;--paper:#fffaf5;--line:#eee5dc}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--paper);color:var(--ink)}
+header{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 14px #261b120d}
+.logo{font-weight:800;font-size:20px}.logo span{color:var(--brand)}nav{display:flex;align-items:center;gap:22px}nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.admin-link{border:1px solid #7c3aed;border-radius:20px;padding:8px 14px;color:#6d28d9!important;background:#f7f1ff}
+#languageToggle{border:1px solid #ded6e8;border-radius:20px;padding:8px 15px;background:#fff;color:#59228c;font-weight:700;cursor:pointer}
+.hero{padding:76px 7% 65px;background:linear-gradient(120deg,#3b176fdd,#a12a78dd),radial-gradient(circle at top right,#ffd166,transparent 45%);color:white}
+.hero small{letter-spacing:2px;font-weight:700;color:#ffe2b8}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.08;max-width:720px;margin:15px 0}
+.hero p{max-width:590px;line-height:1.7;color:#f7eefa}.btn{display:inline-block;border:0;border-radius:999px;padding:13px 22px;background:#fff;color:#59228c;font-weight:800;text-decoration:none;cursor:pointer;margin-top:14px}
+section{padding:55px 7%}.section-head{text-align:center;margin-bottom:30px}.section-head h2{font-size:30px;margin:0 0 9px}.section-head p{color:var(--muted);margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-30px;position:relative}
+.feature,.card,.booking{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 28px #3b176f0a}
+.feature b{display:block;margin:8px 0}.feature p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.stall-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{padding:0;overflow:hidden}.card-top{height:115px;display:grid;place-items:center;font-size:42px;background:linear-gradient(135deg,#fce7f3,#ede9fe)}
+.card-body{padding:18px}.card h3{margin:0 0 8px}.card p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 14px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:14px}.price{font-weight:800;color:var(--brand)}
+.status{font-size:12px;color:#16834b;background:#e8f8ef;border-radius:20px;padding:6px 9px}
+.book-btn{width:100%;border:0;border-radius:10px;padding:11px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
+.booking-wrap{background:#f3edff}.booking{max-width:720px;margin:auto}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 7px}input,select,textarea{width:100%;padding:12px;border:1px solid #ded6e8;border-radius:10px;font:inherit;background:#fff}
+.field{margin-bottom:14px}.submit{width:100%;padding:14px;border:0;border-radius:10px;background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+#notice{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#e8f8ef;color:#17643d;font-size:14px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px;background:#fff}
+@media(max-width:760px){header{padding:15px 5%}nav{gap:8px}nav a{display:none}nav a.admin-link{display:inline-block;font-size:12px;padding:8px 10px}nav a.admin-link{display:inline-block;font-size:12px;padding:7px 9px}.features,.stall-grid{grid-template-columns:1fr}.features{margin-top:20px}.hero{padding-top:55px}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✨ <span data-i18n="brand">मेला उत्सव</span></div>
+  <nav>
+    <a href="#stalls" data-i18n="navStalls">स्टॉल देखें</a>
+    <a href="#booking" data-i18n="navBooking">बुकिंग करें</a>
+    <a href="#contact" data-i18n="navContact">संपर्क</a>
+    <a href="admin.html" data-i18n="adminLink" class="admin-link">Admin Login</a>
+    <button id="languageToggle" type="button">English</button>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <small data-i18n="welcome">आपका स्वागत है</small>
+    <h1 data-i18n="heroTitle">अपने सपनों का स्टॉल<br>यहाँ बुक करें!</h1>
+    <p data-i18n="heroText">मेले में अपनी दुकान या खाने-पीने का स्टॉल लगाना चाहते हैं? उपलब्ध जगह देखें और बुकिंग के लिए अपनी जानकारी भेजें।</p>
+    <a class="btn" href="#stalls" data-i18n="heroButton">स्टॉल देखना शुरू करें →</a>
+  </div>
+  <section aria-label="फायदे">
+    <div class="features">
+      <div class="feature"><div>🛍️</div><b data-i18n="feature1Title">अलग-अलग स्टॉल</b><p data-i18n="feature1Text">खाने, कपड़े, खिलौने और अन्य दुकानों के लिए जगह।</p></div>
+      <div class="feature"><div>📋</div><b data-i18n="feature2Title">आसान बुकिंग</b><p data-i18n="feature2Text">अपनी पसंद का स्टॉल चुनें और फॉर्म भरें।</p></div>
+      <div class="feature"><div>🤝</div><b data-i18n="feature3Title">सीधा संपर्क</b><p data-i18n="feature3Text">बुकिंग की जानकारी आयोजक तक पहुँचाने की व्यवस्था आगे जोड़ी जा सकती है।</p></div>
+    </div>
+  </section>
+  <section id="stalls">
+    <div class="section-head"><h2 data-i18n="stallsTitle">उपलब्ध स्टॉल</h2><p data-i18n="stallsSubtitle">अपनी दुकान के हिसाब से जगह चुनें। नीचे दिए गए रेट अभी उदाहरण के लिए हैं।</p></div>
+    <div class="stall-grid">
+      <article class="card"><div class="card-top">🍔</div><div class="card-body"><h3 data-i18n="stall1Title">स्टॉल 01 — फूड</h3><p data-i18n="stall1Text">खाने-पीने और स्नैक्स की दुकान के लिए।</p><div class="meta"><span class="price">₹1,500 <span data-i18n="perDay">/ दिन*</span></span><span class="status" data-i18n="available">उपलब्ध</span></div><button class="book-btn" type="button" onclick="chooseStall('01')" data-i18n="bookButton">बुक करें</button></div></article>
+      <article class="card"><div class="card-top">👗</div><div class="card-body"><h3 data-i18n="stall2Title">स्टॉल 02 — कपड़े</h3><p data-i18n="stall2Text">कपड़े, फैशन और एक्सेसरीज़ की दुकान के लिए।</p><div class="meta"><span class="price">₹1,200 <span data-i18n="perDay">/ दिन*</span></span><span class="status" data-i18n="available">उपलब्ध</span></div><button class="book-btn" type="button" onclick="chooseStall('02')" data-i18n="bookButton">बुक करें</button></div></article>
+      <article class="card"><div class="card-top">🎯</div><div class="card-body"><h3 data-i18n="stall3Title">स्टॉल 03 — खिलौने</h3><p data-i18n="stall3Text">खिलौने, गेम्स और गिफ्ट आइटम के लिए।</p><div class="meta"><span class="price">₹1,000 <span data-i18n="perDay">/ दिन*</span></span><span class="status" data-i18n="available">उपलब्ध</span></div><button class="book-btn" type="button" onclick="chooseStall('03')" data-i18n="bookButton">बुक करें</button></div></article>
+    </div>
+    <p style="text-align:center;color:#827b8b;font-size:12px;margin-top:18px" data-i18n="priceNote">*सभी कीमतें केवल डेमो हैं। असली रेट आयोजक तय करेंगे।</p>
+  </section>
+  <section class="booking-wrap" id="booking">
+    <div class="section-head"><h2 data-i18n="formTitle">स्टॉल बुकिंग फॉर्म</h2><p data-i18n="formSubtitle">अपनी जानकारी भरें। आयोजक आपसे संपर्क कर सकते हैं।</p></div>
+    <form class="booking" id="bookingForm">
+      <div class="form-grid">
+        <div class="field"><label for="name" data-i18n="nameLabel">आपका नाम *</label><input id="name" required placeholder="पूरा नाम"></div>
+        <div class="field"><label for="phone" data-i18n="phoneLabel">मोबाइल नंबर *</label><input id="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का नंबर"></div>
+        <div class="field"><label for="stall" data-i18n="stallLabel">स्टॉल चुनें *</label><select id="stall" required><option value="" data-i18n="selectStall">स्टॉल चुनें</option><option value="01">स्टॉल 01</option><option value="02">स्टॉल 02</option><option value="03">स्टॉल 03</option></select></div>
+        <div class="field"><label for="business" data-i18n="businessLabel">किस चीज़ का स्टॉल है? *</label><input id="business" required placeholder="जैसे: चाट, कपड़े, खिलौने"></div>
+      </div>
+      <div class="field"><label for="message" data-i18n="messageLabel">अन्य जानकारी (वैकल्पिक)</label><textarea id="message" rows="3" placeholder="कोई खास जरूरत या सवाल?"></textarea></div>
+      <button class="submit" type="submit" data-i18n="submitButton">बुकिंग रिक्वेस्ट भेजें</button>
+      <div id="notice" role="status"></div>
+      <p style="font-size:12px;color:#827b8b;margin:12px 0 0" data-i18n="demoNote">डेमो: यह फॉर्म अभी जानकारी सर्वर पर नहीं भेजता और वास्तविक बुकिंग कन्फर्म नहीं करता।</p>
+    </form>
+  </section>
+</main>
+<footer id="contact" data-i18n="footer">📍 मेला स्थल: [यहाँ जगह लिखें] &nbsp; | &nbsp; 📞 संपर्क: [मोबाइल नंबर]<br><br>© 2026 मेला उत्सव — आयोजक द्वारा संचालित</footer>
+<script>
+const translations = {
+hi: {
+brand:"मेला उत्सव",navStalls:"स्टॉल देखें",navBooking:"बुकिंग करें",navContact:"संपर्क",adminLink:"एडमिन लॉगिन",welcome:"आपका स्वागत है",
+heroTitle:"अपने सपनों का स्टॉल<br>यहाँ बुक करें!",heroText:"मेले में अपनी दुकान या खाने-पीने का स्टॉल लगाना चाहते हैं? उपलब्ध जगह देखें और बुकिंग के लिए अपनी जानकारी भेजें।",heroButton:"स्टॉल देखना शुरू करें →",
+feature1Title:"अलग-अलग स्टॉल",feature1Text:"खाने, कपड़े, खिलौने और अन्य दुकानों के लिए जगह।",feature2Title:"आसान बुकिंग",feature2Text:"अपनी पसंद का स्टॉल चुनें और फॉर्म भरें।",feature3Title:"सीधा संपर्क",feature3Text:"बुकिंग की जानकारी आयोजक तक पहुँचाने की व्यवस्था आगे जोड़ी जा सकती है।",
+stallsTitle:"उपलब्ध स्टॉल",stallsSubtitle:"अपनी दुकान के हिसाब से जगह चुनें। नीचे दिए गए रेट अभी उदाहरण के लिए हैं।",stall1Title:"स्टॉल 01 — फूड",stall1Text:"खाने-पीने और स्नैक्स की दुकान के लिए।",stall2Title:"स्टॉल 02 — कपड़े",stall2Text:"कपड़े, फैशन और एक्सेसरीज़ की दुकान के लिए।",stall3Title:"स्टॉल 03 — खिलौने",stall3Text:"खिलौने, गेम्स और गिफ्ट आइटम के लिए।",perDay:"/ दिन*",available:"उपलब्ध",bookButton:"बुक करें",priceNote:"*सभी कीमतें केवल डेमो हैं। असली रेट आयोजक तय करेंगे।",
+formTitle:"स्टॉल बुकिंग फॉर्म",formSubtitle:"अपनी जानकारी भरें। आयोजक आपसे संपर्क कर सकते हैं।",nameLabel:"आपका नाम *",phoneLabel:"मोबाइल नंबर *",stallLabel:"स्टॉल चुनें *",selectStall:"स्टॉल चुनें",businessLabel:"किस चीज़ का स्टॉल है? *",messageLabel:"अन्य जानकारी (वैकल्पिक)",submitButton:"बुकिंग रिक्वेस्ट भेजें",demoNote:"नोट: इस शुरुआती वर्जन में बुकिंग इसी ब्राउज़र में सेव होती है। सभी ग्राहकों की ऑनलाइन बुकिंग देखने के लिए साझा डेटाबेस जोड़ना होगा।",footer:"📍 मेला स्थल: [यहाँ जगह लिखें] &nbsp; | &nbsp; 📞 संपर्क: [मोबाइल नंबर]<br><br>© 2026 मेला उत्सव — आयोजक द्वारा संचालित",
+namePlaceholder:"पूरा नाम",phonePlaceholder:"10 अंकों का नंबर",businessPlaceholder:"जैसे: चाट, कपड़े, खिलौने",messagePlaceholder:"कोई खास जरूरत या सवाल?",thanks:(name,stall)=>`धन्यवाद ${name}! स्टॉल ${stall} के लिए आपकी डेमो रिक्वेस्ट तैयार है। अभी यह आयोजक को नहीं भेजी गई है।`
+},
+en: {
+brand:"Mela Utsav",navStalls:"View Stalls",navBooking:"Book a Stall",navContact:"Contact",adminLink:"Admin Login",welcome:"WELCOME",
+heroTitle:"Your Dream Stall<br>Book It Here!",heroText:"Want to set up a shop or food stall at the fair? Explore available spaces and submit your details to request a booking.",heroButton:"Explore Stalls →",
+feature1Title:"Different Stall Options",feature1Text:"Spaces for food, clothing, toys and other shops.",feature2Title:"Easy Booking",feature2Text:"Choose your preferred stall and fill out the form.",feature3Title:"Direct Contact",feature3Text:"Booking details can be connected directly to the organiser in a future update.",
+stallsTitle:"Available Stalls",stallsSubtitle:"Choose a space for your business. The prices below are examples only.",stall1Title:"Stall 01 — Food",stall1Text:"For food, drinks and snacks.",stall2Title:"Stall 02 — Clothing",stall2Text:"For clothing, fashion and accessories.",stall3Title:"Stall 03 — Toys",stall3Text:"For toys, games and gifts.",perDay:"/ day*",available:"Available",bookButton:"Book Now",priceNote:"*All prices are for demonstration only. The organiser will set the actual rates.",
+formTitle:"Stall Booking Form",formSubtitle:"Enter your details. The organiser may contact you.",nameLabel:"Your Name *",phoneLabel:"Mobile Number *",stallLabel:"Select a Stall *",selectStall:"Select a stall",businessLabel:"What will you sell? *",messageLabel:"Additional Details (Optional)",submitButton:"Send Booking Request",demoNote:"Note: This starter version saves bookings in this browser only. A shared database is needed to view bookings from all customers online.",footer:"📍 Fair Location: [Add location here] &nbsp; | &nbsp; 📞 Contact: [Phone number]<br><br>© 2026 Mela Utsav — Organiser managed",
+namePlaceholder:"Full name",phonePlaceholder:"10-digit phone number",businessPlaceholder:"e.g. snacks, clothes, toys",messagePlaceholder:"Any special requirements or questions?",thanks:(name,stall)=>`Thank you ${name}! Your demo request for Stall ${stall} is ready. It has not been sent to the organiser yet.`
+}
+};
+let currentLanguage="hi";
+function setLanguage(lang){
+ currentLanguage=lang;document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key]!==undefined)el.innerHTML=translations[lang][key]});
+ document.getElementById("name").placeholder=translations[lang].namePlaceholder;
+ document.getElementById("phone").placeholder=translations[lang].phonePlaceholder;
+ document.getElementById("business").placeholder=translations[lang].businessPlaceholder;
+ document.getElementById("message").placeholder=translations[lang].messagePlaceholder;
+ document.getElementById("languageToggle").textContent=lang==="hi"?"English":"हिन्दी";
+ document.title=lang==="hi"?"मेला स्टॉल बुकिंग":"Mela Stall Booking";
+}
+document.getElementById("languageToggle").addEventListener("click",()=>setLanguage(currentLanguage==="hi"?"en":"hi"));
+function chooseStall(number){document.getElementById("stall").value=number;document.getElementById("booking").scrollIntoView({behavior:"smooth"});}
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const booking={
+  id:Date.now(), name:document.getElementById("name").value.trim(),
+  phone:document.getElementById("phone").value.trim(),
+  stall:document.getElementById("stall").value,
+  business:document.getElementById("business").value.trim(),
+  message:document.getElementById("message").value.trim(),
+  status:"Pending", createdAt:new Date().toLocaleString()
+ };
+ const all=JSON.parse(localStorage.getItem("melaBookings")||"[]");
+ all.unshift(booking);localStorage.setItem("melaBookings",JSON.stringify(all));
+ const notice=document.getElementById("notice");notice.style.display="block";
+ notice.textContent=translations[currentLanguage].thanks(booking.name,booking.stall);
+ this.reset();
+});
+</script>
+</body>
+</html>
